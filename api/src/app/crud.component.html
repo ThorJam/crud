@@ -1,0 +1,56 @@
+<div class="crud-container">
+  <h2>Gestión de Pubs</h2>
+
+  <form [formGroup]="pubForm" (ngSubmit)="onSubmit()" class="pub-form">
+    @if (isEditing) {
+      <h3>Editar Pub</h3>
+    } @else {
+      <h3>Crear Nuevo Pub</h3>
+    }
+    <div class="form-group">
+      <label for="title">Título:</label>
+      <input id="title" formControlName="title" placeholder="Escribe el título">
+      @if (pubForm.get('title')?.invalid && pubForm.get('title')?.touched) {
+        <div class="error-message">El título es obligatorio.</div>
+      }
+    </div>
+    <div class="form-group">
+      <label for="body">Contenido:</label>
+      <textarea id="body" formControlName="body" placeholder="Escribe el contenido"></textarea>
+      @if (pubForm.get('body')?.invalid && pubForm.get('body')?.touched) {
+        <div class="error-message">El contenido es obligatorio.</div>
+      }
+    </div>
+    <button type="submit" [disabled]="pubForm.invalid">
+      @if (isEditing) {
+        Actualizar
+      } @else {
+        Crear
+      }
+    </button>
+    @if (isEditing) {
+      <button type="button" (click)="resetForm()">Cancelar</button>
+    }
+  </form>
+
+  <div class="pubs-list">
+    <h3>Pubs Existentes</h3>
+    <ul>
+      @for (pub of pubs; track pub.id) {
+        <li class="pub-item">
+          <div class="pub-content">
+            <h4>{{ pub.title }}</h4>
+            <p>{{ pub.body }}</p>
+          </div>
+          <div class="pub-actions">
+            <button (click)="editPub(pub)">Editar</button>
+            <button (click)="deletePub(pub.id)">Borrar</button>
+          </div>
+        </li>
+      }
+      @empty {
+        <li>No hay pubs para mostrar.</li>
+      }
+    </ul>
+  </div>
+</div>
